@@ -36,3 +36,6 @@ article,#contents{background:white;color:#141414;padding:9vw 10vw}#contents{padd
 .work img[src="wash-it-off.webp"]{aspect-ratio:1;object-fit:contain}
 
 #showing .left img{display:block;width:100%;max-height:none;height:auto;margin-bottom:2em}.work img[src="showing-up.webp"]{object-position:50% 29%}
+
+
+#blackout{display:block;padding:6vw 7vw 9vw}#blackout .poem-heading,#blackout figure{max-width:820px;margin-inline:auto}#blackout h2{margin:24px 0 44px;font-size:clamp(44px,6vw,92px)}#blackout figure{margin-block:0}#blackout figure img{display:block;width:100%;height:auto}.work img[src="come-back-to-life.jpg"]{object-position:50% 44%}@media(max-width:720px){#blackout{padding:50px 7vw 70px}#blackout h2{margin:18px 0 30px}}
