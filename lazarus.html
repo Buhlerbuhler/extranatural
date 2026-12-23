@@ -14,6 +14,15 @@ body{background:#000}
 .lazarus{background-size:220% auto;background-position:89.75% top;min-height:133.55cqw;padding:76cqw 8cqw 12cqw 0}
 .lazarus:before{top:64cqw;bottom:8.4cqw;left:19.45%;right:4.75%}
 .lazarus p{width:76cqw;font-size:clamp(.9375rem,4cqw,1.125rem);line-height:1.34}}
+.demo{width:min(88%,640px);margin:2rem auto 4rem;padding-top:1.5rem;border-top:1px solid #394337;color:#eeeae5}
+.demo h2{font:normal clamp(23px,4vw,32px)/1.2 Georgia,serif;margin:0 0 8px;letter-spacing:-.025em}
+.demo .small{color:#bdc9b1}.demo p{font:italic 18px/1.5 Georgia,serif;margin:12px 0 0;color:#d2ccc7}
+.demo audio{width:100%;color-scheme:dark}.deck:not([hidden]){display:flex;gap:12px;align-items:center;margin:20px 0}
+.deck button{border:none;background:#c1cfb6;color:#10150f;width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}
+.deck button[aria-label="Play demo"] .pause,.deck button[aria-label="Pause demo"] .play{display:none}
+.deck input{min-width:0;flex:1;accent-color:#c1cfb6;height:44px;margin:0;cursor:pointer}
+.deck output{font:14px Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.demo a{text-decoration:underline}
 </style></head><body><nav class="inner"><a class="brand" href="index.html"><img src="logo.png" alt="Extranatural home"></a><div><a href="index.html#contents">Works</a><a href="about.html">About</a></div></nav><main class="spread"><div class="lazarus"><h1>Lazarus</h1><p>Spent the night in a haze
 Am I free
 Am I safe
@@ -27,4 +36,34 @@ If nothing exists
 So if you get the chance
 To come back again
 Don’t you waste it on me
-Again</p></div><span class="small credit">Adam Buhler &nbsp; / &nbsp; Poetry</span></main><footer style="justify-content:flex-end"><a href="backbeat.html">Next &nbsp; / &nbsp; The Backbeat of the Oppressed</a></footer></body></html>
+Again</p></div><span class="small credit">Adam Buhler &nbsp; / &nbsp; Poetry</span><section class="demo" id="demo" aria-labelledby="demo-name">
+<h2 id="demo-name">Don’t Waste It on Me (Lazarus)</h2>
+<span class="small">Buhler Buhler &nbsp; / &nbsp; Rough demo</span>
+<audio controls preload="metadata" src="lazarus-demo.mp3"></audio>
+<div class="deck" hidden><button type="button" aria-label="Play demo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play" d="M6 3L21 12 6 21Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+<input type="range" aria-label="Recording position" min="0" max="207.42" step=".1" value="0"><output aria-live="off">0:00 / 3:27</output></div>
+<a hidden href="lazarus-demo.mp3">Open MP3</a>
+<p>For a while I was making a piece of music every day. Just to practise creating. This was one of those pieces.</p>
+</section></main>
+<script>
+(()=>{
+ const get=q=>document.querySelector('#demo '+q), audio=get('audio'), deck=get('.deck'), play=get('button'), pos=get('input'), time=get('output')
+ const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+ function refresh(){
+ const length=Number.isFinite(audio.duration)?audio.duration:207.42
+ play.setAttribute('aria-label',audio.paused?'Play demo':'Pause demo')
+ pos.max=length
+ pos.value=audio.currentTime
+ time.textContent=stamp(audio.currentTime)+' / '+stamp(length)
+ pos.setAttribute('aria-valuetext',time.textContent)
+ }
+ function fallback(){deck.hidden=true;audio.controls=true;get('a').hidden=false}
+ play.onclick=()=>{if(audio.paused)audio.play().catch(e=>{if(e.name!=='AbortError')fallback()});else audio.pause()}
+ pos.oninput=()=>{audio.currentTime=Number(pos.value);refresh()}
+ ;['loadedmetadata','timeupdate','play','pause','ended','seeked'].forEach(e=>audio.addEventListener(e,refresh))
+ audio.addEventListener('error',fallback)
+ refresh()
+ if(audio.error)fallback()
+ else{audio.controls=false;deck.hidden=false}
+})()
+</script><footer style="justify-content:flex-end"><a href="backbeat.html">Next &nbsp; / &nbsp; The Backbeat of the Oppressed</a></footer></body></html>
