@@ -78,7 +78,7 @@
 <p class="sub">Rhythm, Resistance, and the Art of Being Together</p>
 <!-- When studio files are uploaded, set each option's data-audio to its relative MP3 URL (for example audio/backbeat/01.mp3). Empty URLs deliberately leave narration unavailable. -->
 <details class="audio-panel" id="listen">
-  <summary class="audio-top"><span class="beat-mark" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span><span class="audio-name">Listen to the essay</span><span class="audio-status" id="audio-status" role="status">Studio recording forthcoming.</span></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></summary>
+  <summary class="audio-top"><span class="beat-mark" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span><span class="audio-name">Listen to the essay</span><span class="audio-status" id="audio-status" role="status">Audio recording forthcoming.</span></span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></summary>
   <div class="audio-body">
   <label for="audio-chapter" class="audio-label">Chapter</label>
   <select id="audio-chapter" class="chapter-picker" aria-label="Choose audio chapter">
@@ -273,7 +273,7 @@
       if (autoplay) start();
     } else {
       audio.removeAttribute('src'); audio.load(); audioStarted=false;
-      status.textContent='Studio recording forthcoming.';
+      status.textContent='Audio recording forthcoming.';
     }
     renderTime(); setTransport();
   }
