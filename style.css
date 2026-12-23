@@ -33,7 +33,6 @@ article,#contents{background:white;color:#141414;padding:9vw 10vw}#contents{padd
 #wash .left{top:3vh}
 @media(max-width:720px){#wash .left img{margin-bottom:40px}}
 @media(min-width:721px) and (max-height:850px){#wash .left{position:static}}
-.work img[src="wash-it-off.webp"]{aspect-ratio:1;object-fit:contain}
 
 #showing .left img{display:block;width:100%;max-height:none;height:auto;margin-bottom:2em}.work img[src="showing-up.webp"]{object-position:50% 29%}
 
