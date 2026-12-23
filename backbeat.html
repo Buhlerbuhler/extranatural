@@ -51,6 +51,11 @@
 #backbeat .working-notes-link{margin:60px 0 0;padding:25px 0;border-block:1px solid #c5c2bf;display:flex;align-items:center;justify-content:space-between;gap:20px;font:normal clamp(26px,4vw,38px)/1.2 Georgia,serif;letter-spacing:-.035em}
 #backbeat .working-notes-link span{font:500 12px/1.4 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a4242}
 #backbeat .working-notes-link:hover{color:#983e42}
+#backbeat .transport button,#backbeat .audio-mini button{appearance:none;display:grid;place-items:center;padding:0;min-width:44px;min-height:44px}
+#backbeat button[aria-label="Play"] .pause,#backbeat button[aria-label="Pause"] .start{display:none}
+#backbeat .audio-mini button:hover{color:#111;background:#ffd1cf}
+#backbeat .rate{appearance:none;border-radius:4px;padding:0 26px 0 10px;min-height:40px;background:#1d1d1d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23eee' stroke-width='1.5'/%3E%3C/svg%3E") right 8px center/10px no-repeat}
+@media(max-width:720px){#backbeat .transport{display:grid;grid-template-columns:repeat(2,minmax(0,60px)) 50px repeat(2,minmax(0,60px));gap:10px 0;justify-items:center}#backbeat .transport .rate{grid-column:1/-1;font-size:16px;min-height:44px}#backbeat .transport button{width:100%;min-width:0}#backbeat .transport .play-main{width:50px}#backbeat .transport .play-main svg{width:26px;height:26px}}
 </style></head><body><nav class="inner"><a class="brand" href="index.html"><img src="logo.png" alt="Extranatural home"></a><div><a href="index.html#contents">Works</a><a href="about.html">About</a></div></nav><section id="backbeat"><main><span class="small">Essay &nbsp; / &nbsp; Adam Buhler</span><h1 class="essay-title">The Backbeat of the Oppressed</h1>
 <p class="sub">Rhythm, Resistance, and the Art of Being Together</p>
 <!-- When studio files are uploaded, set each option's data-audio to its relative MP3 URL (for example audio/backbeat/01.mp3). Empty URLs deliberately leave narration unavailable. -->
@@ -69,11 +74,11 @@
   <audio id="essay-audio" preload="metadata"></audio>
   <div class="audio-timeline"><output id="audio-elapsed">0:00</output><input id="audio-seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Playback position" disabled><output id="audio-duration">--:--</output></div>
   <div class="transport">
-    <button id="audio-prev" type="button" aria-label="Previous chapter" title="Previous chapter" disabled>│◀</button>
+    <button id="audio-prev" type="button" aria-label="Previous chapter" title="Previous chapter" disabled><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h2.5v14H4zM19 5 8 12l11 7z"/></svg></button>
     <button id="audio-back" type="button" aria-label="Back 15 seconds" title="Back 15 seconds" disabled>−15</button>
-    <button id="audio-play" class="play-main" type="button" aria-label="Play" title="Play" disabled>▶</button>
+    <button id="audio-play" class="play-main" type="button" aria-label="Play" title="Play" disabled><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M6 3.5 20 12 6 20.5Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
     <button id="audio-forward" type="button" aria-label="Forward 15 seconds" title="Forward 15 seconds" disabled>+15</button>
-    <button id="audio-next" type="button" aria-label="Next chapter" title="Next chapter">▶│</button>
+    <button id="audio-next" type="button" aria-label="Next chapter" title="Next chapter"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 5H20v14h-2.5zM5 5l11 7-11 7z"/></svg></button>
     <select class="rate" id="audio-rate" aria-label="Playback speed" disabled><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select>
   </div>
   <div class="audio-foot"><span>7 chapters</span><a id="read-chapter" href="#the-backbeat">Read selected chapter</a></div>
@@ -87,7 +92,7 @@
 <li><a href="#finding-ourselves-in-the-offbeat"><span>06</span>In the Offbeat</a></li>
 <li><a href="#finding-our-rhythm"><span>07</span>Keeping Ourselves</a></li>
 </ol></details>
-<div class="audio-mini" id="audio-mini" hidden><button type="button" id="mini-play" aria-label="Pause">Ⅱ</button><div class="mini-info"><strong id="mini-title"></strong><small id="mini-time"></small></div><a href="#listen">Full player</a></div>
+<div class="audio-mini" id="audio-mini" hidden><button type="button" id="mini-play" aria-label="Pause"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path class="start" d="M6 3.5 20 12 6 20.5Z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button><div class="mini-info"><strong id="mini-title"></strong><small id="mini-time"></small></div><a href="#listen">Full player</a></div>
 <section class="essay-chapter" id="the-backbeat" aria-labelledby="the-backbeat-heading">
 <h2 id="the-backbeat-heading" class="chapter-heading">Two and Four</h2>
 <p id="p1">There are thoughts, images and questions that keep finding their way into my everyday life. One of those concerns the emphasis of two beats in music, and why it is that I feel something calling me to them. Something feels more true to me in rhythms that emphasize those beats, two and four.</p>
@@ -221,7 +226,7 @@
     rate.disabled = !playable;
     prev.disabled = index === 0; next.disabled = index === options.length - 1;
     const paused = audio.paused;
-    play.textContent = paused ? '▶' : 'Ⅱ'; miniPlay.textContent = play.textContent;
+
     play.setAttribute('aria-label', paused ? 'Play' : 'Pause'); play.title = paused ? 'Play' : 'Pause'; miniPlay.setAttribute('aria-label', play.getAttribute('aria-label'));
     $('read-chapter').href = '#' + options[index].value;
     $('mini-title').textContent = options[index].textContent.trim();
