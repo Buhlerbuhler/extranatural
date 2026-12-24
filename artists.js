@@ -55,9 +55,13 @@
     const type = featured.querySelector(".work-type").textContent;
     document.getElementById("feature-credit").textContent = type + " / " + featured.dataset.credit;
     cover.querySelector(".read").textContent = "View work";
-    const image = featured.dataset.cover || featured.querySelector("img").getAttribute("src");
-    cover.style.setProperty("--feature-image", "url(" + JSON.stringify(image) + ")");
-    cover.classList.add("feature-custom");
+    const image = featured.dataset.cover || featured.querySelector("img")?.getAttribute("src");
+    if (image) {
+      cover.style.setProperty("--feature-image", "url(" + JSON.stringify(image) + ")");
+      cover.classList.add("feature-custom");
+    } else {
+      cover.classList.add("feature-no-image");
+    }
     if (featured.dataset.coverPosition) cover.style.backgroundPosition = featured.dataset.coverPosition;
   }
 })();

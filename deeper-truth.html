@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deeper Truth | Extranatural</title><meta name="description" content="Deeper Truth, a song and demo recording by Dana Herron."><link rel="stylesheet" href="style.css"><script src="artists.js" defer></script>
+<style>
+#deeper-truth .left{min-width:0}
+#deeper-truth .credit a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#deeper-truth .recording{max-width:480px;margin-top:30px;border-block:1px solid #bbb;padding:17px 0}
+#deeper-truth .recording .small{color:#595959;display:block;margin-bottom:12px}
+#deeper-truth audio{width:100%;max-width:100%}
+#deeper-truth .deck:not([hidden]){display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center}
+#deeper-truth .deck button{border:0;background:#f49e9c;color:#151313;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer}
+#deeper-truth .deck button:focus-visible{outline:2px solid #141414;outline-offset:3px}
+#deeper-truth .deck button:before{content:"";display:block;margin-left:3px;border-left:12px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
+#deeper-truth .deck button[data-playing="true"]:before{width:13px;height:16px;margin-left:0;border:0;border-inline:4px solid currentColor}
+#deeper-truth .deck input{min-width:0;width:100%;height:40px;accent-color:#b65d60;cursor:pointer}
+#deeper-truth .deck output{font:12px Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#deeper-truth .recording a{text-decoration:underline;font:14px Arial,sans-serif}
+#deeper-truth .verse{line-height:1.55}
+@media(max-width:720px){#deeper-truth{padding:50px 7vw 65px}#deeper-truth .left h2{font-size:clamp(50px,12vw,88px);margin-bottom:20px}#deeper-truth .recording{margin:25px 0 40px}}
+</style></head>
+<body><nav class="inner"><a class="brand" href="index.html"><img src="logo.png" alt="Extranatural home"></a><div><a href="index.html#contents">Works</a><details class="artist-nav"><summary>Artists</summary><div class="artist-menu"><a href="index.html">All artists</a><a href="index.html?artist=adam-buhler">Adam Buhler</a><a href="index.html?artist=dana-herron">Dana Herron</a><a href="index.html?artist=matthew-broesky">Matthew Broesky</a></div></details></div></nav>
+<article id="deeper-truth"><div class="left"><span class="small credit"><a href="index.html?artist=dana-herron">Dana Herron</a> &nbsp; / &nbsp; Song</span><h2>Deeper Truth</h2>
+<section class="recording" aria-label="Deeper Truth demo recording"><span class="small">Demo recording</span><audio controls preload="metadata" src="deeper-truth-demo.mp3"></audio><div class="deck" hidden><button type="button" aria-label="Play demo" data-playing="false"></button><input type="range" aria-label="Recording position" min="0" max="81.04" value="0" step=".1"><output aria-live="off">0:00 / 1:21</output></div><a href="deeper-truth-demo.mp3" hidden>Open MP3</a></section></div>
+<p class="verse">Settle down while it’s easy
+You were my altar at sixteen
+We always said we believed in something
+I promised I’d always take you with me
+
+I’d never lie to you
+I wanted to stay
+I just found a deeper truth
+Did the heartbreak hollow you out
+I understand it
+I just had to see this thru
+Don’t regret the love I learned from you</p>
+</article><footer><a class="footer-about" href="about.html">About</a><a href="grosbeak-branch.html">Next &nbsp; / &nbsp; Grosbeak (Branch)</a></footer>
+<script>
+(() => {
+ const recording=document.querySelector('#deeper-truth .recording'), audio=recording.querySelector('audio'), deck=recording.querySelector('.deck'), play=deck.querySelector('button'), pos=deck.querySelector('input'), time=deck.querySelector('output'), fallbackLink=recording.querySelector('a');
+ const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+ function refresh(){
+   const duration=Number.isFinite(audio.duration)?audio.duration:81.04;
+   const playing=!audio.paused&&!audio.ended;
+   play.dataset.playing=String(playing);
+   play.setAttribute('aria-label',playing?'Pause demo':'Play demo');
+   pos.max=duration;pos.value=audio.currentTime;
+   time.textContent=stamp(audio.currentTime)+' / '+stamp(duration);
+   pos.setAttribute('aria-valuetext',time.textContent);
+ }
+ function fallback(){deck.hidden=true;audio.hidden=false;audio.controls=true;fallbackLink.hidden=false}
+ play.addEventListener('click',()=>{if(audio.paused||audio.ended)audio.play().catch(e=>{if(e.name!=='AbortError')fallback()});else audio.pause()});
+ pos.addEventListener('input',()=>{if(Number.isFinite(audio.duration)){audio.currentTime=Number(pos.value);refresh()}});
+ ['loadedmetadata','timeupdate','play','pause','ended','seeked','durationchange'].forEach(e=>audio.addEventListener(e,refresh));
+ audio.addEventListener('error',fallback);
+ refresh();
+ if(audio.error)fallback();else{audio.controls=false;audio.hidden=true;deck.hidden=false}
+})();
+</script></body></html>
