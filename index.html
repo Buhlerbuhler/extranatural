@@ -1,4 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Extranatural</title><link rel="stylesheet" href="style.css?v=feature-photo-1"><script src="artists.js?v=dallas-headings-1" defer></script><style>
+#home-logo{display:block}
+#home-logo:focus-visible{outline:2px solid #f49e9c;outline-offset:4px}
 /* A work can be published without artwork. */
 .work.text-only{grid-template-columns:minmax(0,1fr) auto;padding-block:clamp(24px,3vw,54px)}
 .cover.feature-no-image{background:#21201e;border:1px solid #45413d}
@@ -9,8 +11,8 @@
 .index-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:30px}
 #contents .index-head h2{margin:0}
 #index-order{font-size:11px;letter-spacing:.07em;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
-</style></head><body><header id="top"><nav><a href="#contents"><i></i>Index of works</a><details class="artist-nav"><summary>Artists</summary><div class="artist-menu"><a href="index.html">All artists</a><a href="index.html?artist=adam-buhler">Adam Buhler</a><a href="index.html?artist=dana-herron">Dana Herron</a><a href="index.html?artist=matthew-broesky">Matthew Broesky</a><a href="index.html?artist=dallas-headings">Dallas Headings</a></div></details></nav>
-<h1><img src="logo.png" alt="Extranatural"></h1><aside>Telling the truth</aside><aside>Lying to get there</aside>
+</style></head><body><header id="top"><nav><a id="cover-nav" href="#contents"><i></i>Index of works</a><details class="artist-nav"><summary>Artists</summary><div class="artist-menu"><a href="index.html">All artists</a><a href="index.html?artist=adam-buhler">Adam Buhler</a><a href="index.html?artist=dana-herron">Dana Herron</a><a href="index.html?artist=matthew-broesky">Matthew Broesky</a><a href="index.html?artist=dallas-headings">Dallas Headings</a></div></details></nav>
+<h1><a id="home-logo" href="index.html" aria-label="Extranatural home"><img src="logo.png" alt="Extranatural"></a></h1><aside>Telling the truth</aside><aside>Lying to get there</aside>
 <a class="cover" href="backbeat.html"><div><span id="artist-context" class="small" hidden></span><span class="small" id="feature-credit">Essay &nbsp; / &nbsp; Adam Buhler</span><h2>The Backbeat<br>of the <em>Oppressed</em></h2></div><span class="read small">Read essay</span></a>
 <div class="bottom row small" style="justify-content:flex-end"><a href="https://www.blurb.ca/hub/buy/13300382/extranatural-001" target="_blank" rel="noopener noreferrer" style="color:#f49e9c;text-decoration:underline;text-underline-offset:5px">Buy print issue 001</a></div></header>
 <section id="contents"><div class="index-head"><h2 id="works-title">Index of works</h2><a class="small" id="index-order" href="index.html?order=latest#contents" hidden>Latest first</a></div>
@@ -20,7 +22,12 @@
 // number (higher is newer) and a data-index for their place in the default view.
 (() => {
   const params = new URLSearchParams(location.search);
-  if (params.has("artist")) return;
+  if (params.has("artist")) {
+    const nav = document.getElementById("cover-nav");
+    nav.href = document.getElementById("home-logo").href;
+    nav.textContent = "← Home";
+    return;
+  }
   const latest = params.get("order") === "latest";
   const index = document.getElementById("contents");
   const works = [...index.querySelectorAll(".work")];
