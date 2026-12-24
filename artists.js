@@ -4,7 +4,8 @@
 (() => {
   const artists = [
     { slug: "adam-buhler", name: "Adam Buhler" },
-    { slug: "dana-herron", name: "Dana Herron" }
+    { slug: "dana-herron", name: "Dana Herron" },
+    { slug: "matthew-broesky", name: "Matthew Broesky" }
   ];
   const slug = new URLSearchParams(window.location.search).get("artist");
   const selected = artists.find(artist => artist.slug === slug);
