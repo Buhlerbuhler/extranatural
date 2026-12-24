@@ -1,15 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Extranatural</title><link rel="stylesheet" href="style.css?v=feature-photo-1"><script src="artists.js?v=feature-photo-1" defer></script><style>
-#top nav>.cover-links{display:flex;align-items:center;gap:clamp(14px,3vw,42px)}
-.cover-links>a{padding:14px 0}
-@media(max-width:380px){
-  #top nav i{display:none}
-  #top nav{font-size:11px;letter-spacing:.05em}
-}
-
+#show-all{display:block;width:100%;background:none;color:inherit;border:0;border-top:1px solid #aaa;cursor:pointer;padding:24px 0;text-decoration:underline;text-underline-offset:4px}
+#show-all:hover{color:#ac4848}
 .index-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;margin-bottom:30px}
 #contents .index-head h2{margin:0}
 #index-order{font-size:11px;letter-spacing:.07em;text-decoration:underline;text-underline-offset:4px;padding:10px 0}
-</style></head><body><header id="top"><nav><a href="#contents"><i></i>Index of works</a><div class="cover-links"><a href="about.html">About</a><details class="artist-nav"><summary>Artists</summary><div class="artist-menu"><a href="index.html">All artists</a><a href="index.html?artist=adam-buhler">Adam Buhler</a><a href="index.html?artist=dana-herron">Dana Herron</a><a href="index.html?artist=matthew-broesky">Matthew Broesky</a></div></details></div></nav>
+</style></head><body><header id="top"><nav><a href="#contents"><i></i>Index of works</a><details class="artist-nav"><summary>Artists</summary><div class="artist-menu"><a href="index.html">All artists</a><a href="index.html?artist=adam-buhler">Adam Buhler</a><a href="index.html?artist=dana-herron">Dana Herron</a><a href="index.html?artist=matthew-broesky">Matthew Broesky</a></div></details></nav>
 <h1><img src="logo.png" alt="Extranatural"></h1><aside>Telling the truth</aside><aside>Lying to get there</aside>
 <a class="cover" href="backbeat.html"><div><span id="artist-context" class="small" hidden></span><span class="small" id="feature-credit">Essay &nbsp; / &nbsp; Adam Buhler</span><h2>The Backbeat<br>of the <em>Oppressed</em></h2></div><span class="read small">Read essay</span></a>
 <div class="bottom row small" style="justify-content:flex-end"><a href="https://www.blurb.ca/hub/buy/13300382/extranatural-001" target="_blank" rel="noopener noreferrer" style="color:#f49e9c;text-decoration:underline;text-underline-offset:5px">Buy print issue 001</a></div></header>
@@ -28,6 +23,21 @@
   const release = work => Number(work.dataset.release) || Infinity;
   works.sort((a,b) => latest ? release(b) - release(a) : position(a) - position(b));
   index.append(...works);
+  const rest = works.slice(10);
+  if (rest.length && !history.state?.allWorks) {
+    rest.forEach(work => work.hidden = true);
+    const more = document.createElement("button");
+    more.type = "button";
+    more.id = "show-all";
+    more.textContent = "Show all works";
+    more.addEventListener("click", () => {
+      rest.forEach(work => work.hidden = false);
+      more.remove();
+      rest[0].focus({preventScroll:true});
+      history.replaceState({...history.state, allWorks:true}, "");
+    });
+    index.append(more);
+  }
   const link = document.getElementById("index-order");
   if (latest) {
     document.getElementById("works-title").textContent = "Latest first";
