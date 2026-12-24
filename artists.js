@@ -3,7 +3,8 @@
    The main index is the shared publication, in editorial order. */
 (() => {
   const artists = [
-    { slug: "adam-buhler", name: "Adam Buhler" }
+    { slug: "adam-buhler", name: "Adam Buhler" },
+    { slug: "dana-herron", name: "Dana Herron" }
   ];
   const slug = new URLSearchParams(window.location.search).get("artist");
   const selected = artists.find(artist => artist.slug === slug);
@@ -56,5 +57,6 @@
     const image = featured.dataset.cover || featured.querySelector("img").getAttribute("src");
     cover.style.setProperty("--feature-image", "url(" + JSON.stringify(image) + ")");
     cover.classList.add("feature-custom");
+    if (featured.dataset.coverPosition) cover.style.backgroundPosition = featured.dataset.coverPosition;
   }
 })();
