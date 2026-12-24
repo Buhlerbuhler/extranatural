@@ -59,6 +59,7 @@
     if (image) {
       cover.style.setProperty("--feature-image", "url(" + JSON.stringify(image) + ")");
       cover.classList.add("feature-custom");
+      if (featured.dataset.coverCrop === "top") cover.classList.add("feature-crop");
     } else {
       cover.classList.add("feature-no-image");
     }
